@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 
 import esbuild from "esbuild";
 
+import { devVault } from "./scripts/dev-vault.mjs";
+
 const notice = readFileSync("LICENSE", "utf8").trim();
 const banner = "/*\n" + notice.replaceAll("*/", "* /") + "\n*/";
 const production = process.argv[2] === "production";
@@ -9,6 +11,7 @@ const production = process.argv[2] === "production";
 const context = await esbuild.context({
   banner: { js: banner },
   entryPoints: ["src/main.ts"],
+  plugins: [devVault],
   bundle: true,
   external: ["obsidian", "electron", "@codemirror/state", "@codemirror/view"],
   format: "cjs",
