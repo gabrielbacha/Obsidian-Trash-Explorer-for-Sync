@@ -4,13 +4,15 @@ Search, filter, preview and restore the files that you deleted in a vault that
 uses Obsidian Sync.
 
 <div align="center">
-  <h3>Made by <a href="https://mindfulapps.xyz/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header">Mindful Apps</a></h3>
+  <h3>Made by <a href="https://www.gabrielbacha.com/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header">Gabriel Bacha</a> at <a href="https://mindfulapps.xyz/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header">Mindful Apps</a></h3>
   <p>
     <a href="https://mindfulapps.xyz/trash-explorer-for-sync/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header"><strong>Plugin page</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://mindfulapps.xyz/obsidian/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header"><strong>More Obsidian plugins</strong></a>
+    <a href="https://community.obsidian.md/plugins/trash-explorer-for-sync"><strong>Obsidian Community</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://www.gabrielbacha.com/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header"><strong>Gabriel Bacha's website</strong></a>
+    <a href="https://basestudio.dev/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header"><strong>BaseStudio</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://mindfulapps.xyz/obsidian/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_header"><strong>More Obsidian plugins</strong></a>
     &nbsp;·&nbsp;
     <a href="https://github.com/gabrielbacha/Obsidian-Trash-Explorer-for-Sync/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
   </p>
