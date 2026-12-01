@@ -1,5 +1,14 @@
 import { type App, PluginSettingTab, Setting, type SettingDefinitionItem } from "obsidian";
 
+import {
+  ABOUT_AND_FEEDBACK,
+  BUG_REPORT_URL,
+  COMPANION_TOOLS,
+  FEATURE_REQUEST_URL,
+  GITHUB_REPO_URL,
+  MORE_PLUGINS_URL,
+  WEBSITE_URL,
+} from "./external-links";
 import type TrashExplorerPlugin from "./main";
 import type { DatePreset, ViewMode } from "./model";
 
@@ -88,6 +97,31 @@ export class TrashExplorerSettingTab extends PluginSettingTab {
         desc: `Include deleted files from the ${this.app.vault.configDir} folder, such as old plugin files.`,
         control: { type: "toggle", key: "showConfigFiles", defaultValue: DEFAULT_SETTINGS.showConfigFiles },
       },
+      {
+        type: "group",
+        heading: ABOUT_AND_FEEDBACK.heading,
+        items: [
+          {
+            name: ABOUT_AND_FEEDBACK.name,
+            desc: ABOUT_AND_FEEDBACK.description,
+            render: (setting) => renderAboutAndFeedback(setting),
+          },
+        ],
+      },
+      {
+        type: "group",
+        heading: "Also by Gabriel Bacha",
+        items: COMPANION_TOOLS.map((tool) => ({
+          name: tool.name,
+          desc: tool.description,
+          render: (setting: Setting) => {
+            setting
+              .setName(tool.name)
+              .setDesc(tool.description)
+              .addButton((button) => button.setButtonText(tool.label).onClick(() => openExternalLink(tool.url)));
+          },
+        })),
+      },
     ];
   }
 
@@ -152,5 +186,44 @@ export class TrashExplorerSettingTab extends PluginSettingTab {
           this.plugin.refreshViews();
         }),
       );
+
+    new Setting(containerEl).setName(ABOUT_AND_FEEDBACK.heading).setHeading();
+    renderAboutAndFeedback(new Setting(containerEl));
+
+    new Setting(containerEl).setName("Also by Gabriel Bacha").setHeading();
+    for (const tool of COMPANION_TOOLS) {
+      new Setting(containerEl)
+        .setName(tool.name)
+        .setDesc(tool.description)
+        .addButton((button) => button.setButtonText(tool.label).onClick(() => openExternalLink(tool.url)));
+    }
   }
+}
+
+function renderAboutAndFeedback(setting: Setting): void {
+  setting
+    .setName(ABOUT_AND_FEEDBACK.name)
+    .setDesc(ABOUT_AND_FEEDBACK.description)
+    .addButton((button) =>
+      button
+        .setButtonText(ABOUT_AND_FEEDBACK.websiteLabel)
+        .setCta()
+        .onClick(() => openExternalLink(WEBSITE_URL)),
+    )
+    .addButton((button) =>
+      button.setButtonText(ABOUT_AND_FEEDBACK.morePluginsLabel).onClick(() => openExternalLink(MORE_PLUGINS_URL)),
+    )
+    .addButton((button) =>
+      button.setButtonText(ABOUT_AND_FEEDBACK.featureRequestLabel).onClick(() => openExternalLink(FEATURE_REQUEST_URL)),
+    )
+    .addButton((button) =>
+      button.setButtonText(ABOUT_AND_FEEDBACK.bugReportLabel).onClick(() => openExternalLink(BUG_REPORT_URL)),
+    )
+    .addButton((button) =>
+      button.setButtonText(ABOUT_AND_FEEDBACK.starLabel).onClick(() => openExternalLink(GITHUB_REPO_URL)),
+    );
+}
+
+function openExternalLink(url: string): void {
+  window.open(url, "_blank", "noopener,noreferrer");
 }
