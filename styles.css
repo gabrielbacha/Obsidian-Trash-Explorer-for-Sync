@@ -14,6 +14,13 @@
   --trash-explorer-row-height: 44px;
 }
 
+/* Phones with the floating navigation bar: the bar floats over the bottom of
+   the view. Obsidian publishes its height plus the safe area as
+   --view-bottom-spacing; without it the status line sat under the bar. */
+.is-phone .workspace-leaf-content[data-type="trash-explorer-for-sync"] > .view-content {
+  padding-bottom: calc(var(--view-bottom-spacing, var(--safe-area-inset-bottom, 0px)) + var(--size-4-2));
+}
+
 .trash-explorer .is-hidden {
   display: none;
 }
@@ -121,6 +128,13 @@
 
 .trash-explorer.is-narrow.has-preview .trash-explorer-preview-pane {
   display: flex;
+}
+
+/* Search and filters act on the list. While the preview replaces the list,
+   they give the preview the space; its back button brings both back. */
+.trash-explorer.is-narrow.has-preview .trash-explorer-toolbar,
+.trash-explorer.is-narrow.has-preview .trash-explorer-filters {
+  display: none;
 }
 
 .trash-explorer.is-narrow .trash-explorer-cell-folder,
