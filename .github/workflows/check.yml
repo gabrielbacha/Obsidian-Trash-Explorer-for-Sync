@@ -1,13 +1,17 @@
 name: Check plugin
+# Manual only (Actions minutes are limited): `gh workflow run check.yml`. Run `pnpm check`, `pnpm build` and
+# `pnpm validate` locally first. Releases run their own checks on a version tag.
 on:
-  pull_request:
-  push:
-    branches: ["**"]
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
