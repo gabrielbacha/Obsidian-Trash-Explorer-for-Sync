@@ -113,7 +113,7 @@ and does nothing else. It never changes Sync settings.
 - Restored files are written into your vault, and Sync then syncs them as
   usual.
 
-Privacy policy: <https://mindfulapps.xyz/trash-explorer-for-sync/privacy/>
+Privacy policy: <https://mindfulapps.xyz/trash-explorer-for-sync/privacy/?utm_source=obsidian_community&utm_medium=referral&utm_campaign=obsidian_assets&utm_content=trash_explorer_for_sync_readme_privacy>
 
 ## Requirements
 
@@ -161,6 +161,6 @@ or email support@mindfulapps.xyz.
     &nbsp;·&nbsp;
     <a href="https://mindfulapps.xyz/obsidian/?utm_source=obsidian_community&amp;utm_medium=referral&amp;utm_campaign=obsidian_assets&amp;utm_content=trash_explorer_for_sync_readme_footer"><strong>More Obsidian plugins</strong></a>
     &nbsp;·&nbsp;
-    <a href="https://github.com/gabrielbacha/Obsidian-Trash-Explorer-for-Sync/issues/new"><strong>Request a feature</strong></a>
+    <a href="https://github.com/gabrielbacha/Obsidian-Trash-Explorer-for-Sync/issues/new?template=feature_request.yml"><strong>Request a feature</strong></a>
   </p>
 </div>

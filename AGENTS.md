@@ -12,7 +12,7 @@ The website uses "Trash Explorer for Obsidian Sync".
 - Public links (manifest `authorUrl`, README, release body) go to
   `https://mindfulapps.xyz/trash-explorer-for-sync/`. The README header and
   footer also link to gabrielbacha.com with UTM codes; nothing else does.
-  The website lives in `~/HQ/Coding/_Websites/Mindful-Apps-Website`.
+  The website lives in the `mindful-apps-website` repo.
 - Core Sync has no public API. Only `src/sync-api.ts` may touch
   `app.internalPlugins`. Keep the runtime shape checks. After an Obsidian
   update, check the calls again in the app bundle
