@@ -44,6 +44,8 @@ def run(project: Path) -> int:
                 print(f'Missing installed local {tool}. Complete the repository frozen install before committing. No install was started.'); return 1
             command = [str(executable)]
             if flag: command.append(flag)
+            # Staged files that the config ignores (vendored folders) are not an error; real lint errors still fail.
+            if tool == 'oxlint': command.append('--no-error-on-unmatched-pattern')
             if tool in configs: command.extend(['--config', str(configs[tool])])
             command.extend(str(path) for path in files)
             result = subprocess.run(command, cwd=snapshot, check=False)
